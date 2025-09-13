@@ -1,0 +1,11 @@
+<% if @validator.valid? %>
+  <turbo-stream action="remove" target="<%= dom_id(@item) %>"></turbo-stream>
+
+  <turbo-stream action="update" target="cart_total">
+    <template><%= number_to_currency(@cart.sum { |item_id, quantity| quantity * @items.find { |i| i.id == item_id }.unit_price }) %></template>
+  </turbo-stream>
+<% else %>
+  <%= turbo_stream.prepend "toasts" do %>
+    <%= render partial: "layouts/toasts", locals: { error: @validator.error } %>
+  <% end %>
+<% end %>

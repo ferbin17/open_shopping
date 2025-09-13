@@ -1,0 +1,7 @@
+<% @items.each do |item| %>
+  <turbo-stream action="remove" target="<%= dom_id(item) %>"></turbo-stream>
+<% end %>
+
+<turbo-stream action="update" target="cart_total">
+  <template><%= number_to_currency(0) %></template>
+</turbo-stream>

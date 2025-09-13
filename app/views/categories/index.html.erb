@@ -1,0 +1,4 @@
+<%= render layout: "layouts/listing", locals: { header: "Categories", search_placeholder: "Search by name",
+                                                new_path: new_category_path } do %>
+    <%= render partial: "category", collection: @categories, as: :category %>
+<% end %>

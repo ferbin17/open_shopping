@@ -1,0 +1,21 @@
+<%= form_with model: category, local: true do |f| %>
+  <%= render partial: "layouts/forms/form_errors", locals: { record: category } %>
+
+  <%= f.label :picture, "Picture", class: "block text-gray-700 font-semibold mb-1" %>
+  <%= f.file_field :picture, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+
+  <% if item.picture.attached? %>
+    <p class="mt-2">Current Picture:</p>
+    <%= image_tag item.picture.variant(resize: "200x200"), class: "mt-1 rounded border" %>
+  <% end %>
+
+  <div class="mb-4">
+    <%= f.label :name, "Category Name", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.text_field :name, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+  </div>
+
+  <div class="flex justify-end space-x-4">
+    <%= link_to 'Cancel', categories_path, class: "px-6 py-2 border border-gray-300 rounded hover:bg-gray-100" %>
+    <%= f.submit (category.new_record? ? 'Create Category' : 'Update Category'), class: "px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" %>
+  </div>
+<% end %>

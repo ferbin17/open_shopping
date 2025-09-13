@@ -1,0 +1,58 @@
+<div class="min-h-screen bg-gray-50 flex flex-col items-center pt-8 px-2">
+  <div class="w-full max-w-5xl bg-white rounded-xl shadow-lg px-8 py-10">
+
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl font-bold text-gray-900">Promotions</h2>
+      <%= link_to 'New Promotion', promotion_manager.new_promotion_path, class: "inline-block bg-blue-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-blue-700 transition" %>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full border border-gray-200 rounded-lg bg-white text-left">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="px-4 py-3 font-semibold text-gray-600">ID</th>
+            <th class="px-4 py-3 font-semibold text-gray-600">Type</th>
+            <th class="px-4 py-3 font-semibold text-gray-600">Applies To</th>
+            <th class="px-4 py-3 font-semibold text-gray-600">Start Date</th>
+            <th class="px-4 py-3 font-semibold text-gray-600">End Date</th>
+            <th class="px-4 py-3 font-semibold text-gray-600">Value</th>
+            <th class="px-4 py-3 font-semibold text-gray-600">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @promotions.each do |promotion| %>
+            <tr class="border-b border-gray-200 hover:bg-gray-50">
+              <td class="px-4 py-3"><%= promotion.id %></td>
+              <td class="px-4 py-3 capitalize"><%= promotion.type&.demodulize&.titleize %></td>
+              <td class="px-4 py-3">
+                <% if promotion.promotable.present? %>
+                  <%= promotion.promotable_type %> - <%= promotion.promotable.try(:name) || promotion.promotable.try(:title) || promotion.promotable_id %>
+                <% else %>
+                  —
+                <% end %>
+              </td>
+              <td class="px-4 py-3"><%= promotion.start_time&.strftime("%Y-%m-%d") %></td>
+              <td class="px-4 py-3"><%= promotion.end_time&.strftime("%Y-%m-%d") if promotion.end_time.present? %></td>
+              <td class="px-4 py-3">
+                <%# Show the correct value field based on type %>
+                <% if promotion.respond_to?(:flat_fee_amount) %>
+                  <%= promotion.flat_fee_amount if promotion.flat_fee_amount.present? %>
+                <% elsif promotion.respond_to?(:percentage_amount) %>
+                  <%= "#{promotion.percentage_amount}%" if promotion.percentage_amount.present? %>
+                <% elsif promotion.respond_to?(:buy_quantity) && promotion.respond_to?(:get_quantity) %>
+                  <%= "Buy #{promotion.buy_quantity} Get #{promotion.get_quantity}" %>
+                <% elsif promotion.respond_to?(:weight_threshold) && promotion.respond_to?(:weight_discount_percentage) %>
+                  <%= "#{promotion.weight_threshold}g, #{promotion.weight_discount_percentage}%" %>
+                <% end %>
+              </td>
+              <td class="px-4 py-3 flex gap-2">
+                <%= link_to 'Edit', promotion_manager.edit_promotion_path(promotion), class: "text-blue-600 hover:underline" %>
+                <%= link_to 'Delete', promotion_manager.promotion_path(promotion), method: :delete, data: { confirm: 'Are you sure?' }, class: "text-red-600 hover:underline" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

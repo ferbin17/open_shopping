@@ -1,0 +1,9 @@
+<% if @item.errors.any? %>
+    <%= turbo_stream.prepend "toasts" do %>
+        <%= render partial: "layouts/toasts", locals: { error: @item.errors.full_messages.to_sentence } %>
+    <% end %>
+<% else %>
+    <%= turbo_stream.replace "item-#{@item.id}" do %>
+        <%= render partial: "item", locals: { item: @item } %>
+    <% end %>
+<% end %>

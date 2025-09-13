@@ -1,0 +1,42 @@
+<nav class="bg-white shadow px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-8 flex-1">
+    <%= link_to root_path, class: "flex-shrink-0 text-blue-600" do %>
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="4" ry="4" />
+        </svg>
+    <% end %>
+
+    <div class="flex space-x-6 justify-center flex-grow">
+        <%= link_to "Items", items_path, class: "text-gray-700 hover:text-blue-600 font-medium" %>
+        <%= link_to "Reports", "#", class: "text-gray-700 hover:text-blue-600 font-medium" %>
+    </div>
+    </div>
+
+    <div class="flex items-center space-x-6">
+        <%= link_to cart_index_path, class: "relative text-gray-700 hover:text-blue-600" do %>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        <% end %>
+
+        <div class="relative inline-block text-left group">
+            <button
+            class="inline-flex justify-center w-full text-gray-700 hover:text-blue-600 font-medium items-center space-x-1 focus:outline-none"
+            type="button"
+            >
+                <span>Metadata</span>
+                <svg class="w-4 h-4 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+            <div
+                class="opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-opacity duration-150 ease-in-out absolute right-0 mt-1 w-40 bg-white border border-gray-200 rounded-md shadow-lg z-50 pointer-events-none group-hover:pointer-events-auto"
+            >
+                <%= link_to "Brands", brands_path, class: "block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+                <%= link_to "Categories", categories_path, class: "block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+            </div>
+        </div>
+    </div>
+</nav>

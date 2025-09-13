@@ -1,0 +1,67 @@
+<% edit_action = params[:action] == "edit" %>
+
+<%= form_with model: item, local: true do |f| %>
+  <%= render partial: "layouts/forms/form_errors", locals: { record: item } %>
+
+  <%= f.label :picture, "Picture", class: "block text-gray-700 font-semibold mb-1" %>
+  <%= f.file_field :picture, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+
+  <% if item.picture.attached? %>
+    <p class="mt-2">Current Picture:</p>
+    <%= image_tag item.picture.variant(resize: "200x200"), class: "mt-1 rounded border" %>
+  <% end %>
+
+  <div class="mb-4">
+    <%= f.label :name, "Item Name", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.text_field :name, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :brand_id, "Brand", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.collection_select :brand_id, brands, :id, :name, { include_blank: "Select Brand" },
+                            class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :category_id, "Category", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.collection_select :category_id, categories, :id, :name, { include_blank: "Select Category" },
+                            class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+  </div>
+
+  <% unless edit_action %>
+    <div class="mb-4">
+      <%= f.label :sale_type, "Sale Type", class: "block text-gray-700 font-semibold mb-1" %>
+      <%= f.select :sale_type, options_for_select([['Quantity', 'quantity'], ['Weight', 'weight']], item.sale_type),
+                  { include_blank: "Select Sale Type" }, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400",
+                  data: { action: "change->items--forms#saleTypeChanged" } %>
+    </div>
+  <% end %>
+
+  <div class="mb-4">
+    <%= f.label :unit_price, "Unit Price", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.number_field :unit_price, step: 0.01, min: 1, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+  </div>
+
+  <div class="mb-4 <%= item.quantity? ? 'hidden' : '' %>">
+    <%= f.label :price_unit, "Price Unit (e.g., /kg, /item)", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.text_field :price_unit, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400",
+                     data: { "items--forms-target": "priceUnit" } %>
+  </div>
+
+  <% unless edit_action %>
+    <div class="mb-4">
+      <%= f.label :available_stock, "Available Stock", class: "block text-gray-700 font-semibold mb-1" %>
+      <%= f.number_field :available_stock, min: 0, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+    </div>
+  <% end %>
+
+  <div class="mb-6">
+    <%= f.label :description, "Description", class: "block text-gray-700 font-semibold mb-1" %>
+    <%= f.text_area :description, rows: 4, class: "w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+  </div>
+
+  <div class="flex justify-end space-x-4">
+    <%= link_to 'Cancel', items_path, class: "px-6 py-2 border border-gray-300 rounded hover:bg-gray-100" %>
+    <%= f.submit (item.new_record? ? 'Create Item' : 'Update Item'), class: "px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition" %>
+  </div>
+<% end %>

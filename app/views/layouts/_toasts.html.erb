@@ -1,0 +1,39 @@
+<%
+    message = local_assigns[:message]
+    error = local_assigns[:error]
+    alert_class = message ? "green" : "red"
+%>
+
+<div
+    data-controller="toast"
+    class="bg-<%= alert_class %>-600 text-white px-4 py-3 rounded-lg shadow-lg mb-3 flex items-center gap-3 animate-fade-in transition-all"
+    style="min-width: 220px; max-width: 500px; font-size: 1rem;"
+    role="alert"
+    >
+        <% if message %>
+            <svg class="toast-success-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="green" width="24" height="24">
+                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" fill="none"/>
+                <path stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+            </svg>
+        <% else %>
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" fill="red"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4M12 16h.01" stroke="white" />
+            </svg>
+        <% end %>
+    
+        <div>
+            <% if error %>
+                <strong class="font-bold mr-1">Error:</strong>
+            <% end %>
+            <span><%= message.presence || error %></span>
+        </div>
+
+    <button
+        type="button"
+        onclick="this.closest('div[role=alert]').remove()"
+        class="ml-auto text-white hover:text-gray-300 focus:outline-none"
+        aria-label="Close"
+    >&times;</button>
+</div>
